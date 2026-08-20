@@ -4,7 +4,13 @@
 $ErrorActionPreference = "Stop"
 $AfacRef = "v1.0.0"
 $Repository = "https://github.com/kondwani0099/antigravity-fullstack-agent-core.git"
-$TargetDir = if ($env:AFAC_TARGET_DIR) { $env:AFAC_TARGET_DIR } else if ($env:AAC_TARGET_DIR) { $env:AAC_TARGET_DIR } else { (Get-Location).Path }
+$TargetDir = if ($env:AFAC_TARGET_DIR) {
+    $env:AFAC_TARGET_DIR
+} elseif ($env:AAC_TARGET_DIR) {
+    $env:AAC_TARGET_DIR
+} else {
+    (Get-Location).Path
+}
 $TmpDir = Join-Path $env:TEMP ([System.Guid]::NewGuid().ToString())
 $BackupDir = Join-Path $TargetDir (".agents-backups/" + (Get-Date).ToUniversalTime().ToString("yyyyMMddTHHmmssZ"))
 
