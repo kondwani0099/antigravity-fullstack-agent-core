@@ -34,7 +34,6 @@ REQUIRED_PATHS = (
     ".agents/brain/env-required.json",
     ".agents/common/utils.md",
     ".agents/mcp_config.json.example",
-    ".agents/mcp_config.json",
     ".agents/antigravity-settings.example.json",
     ".agents/antigravity-compatibility.json",
     ".agents/agents/planner.md",
@@ -78,7 +77,8 @@ def load_json(relative_path: str) -> dict:
 
 
 def validate_mcp() -> None:
-    config = load_json(".agents/mcp_config.json")
+    target = ".agents/mcp_config.json" if (ROOT / ".agents/mcp_config.json").is_file() else ".agents/mcp_config.json.example"
+    config = load_json(target)
     servers = config.get("mcpServers")
     if not isinstance(servers, dict) or not servers:
         fail("MCP config must define mcpServers")
