@@ -1,6 +1,6 @@
 {
   "cli_version": "1.1.10",
-  "afac_version": "1.0.0",
+  "afac_version": "2.0.0",
   "docs_baseline_date": "2026-08-18",
   "official_docs": [
     "https://antigravity.google/docs/cli/best-practices",

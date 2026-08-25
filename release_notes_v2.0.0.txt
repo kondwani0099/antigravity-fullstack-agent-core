@@ -1,0 +1,48 @@
+Antigravity Full-Stack Agent Core (AFAC) — Release Notes v2.0.0
+===============================================================
+
+Release date : 2026-08-25
+
+Highlights
+----------
+- Honest verification: `scripts/verify.py` now distinguishes `[PASS]`, `[FAIL]`,
+  and `[SKIP]`, and reports `RESULT: INCOMPLETE` (exit code 2) when a check did
+  NOT actually run. A check that was "not configured", had no test files, or was
+  missing a tool is never shown as a pass anymore.
+- Failure-case testing by default: the `implementer` and `testing-specialist`
+  agents, plus the `testing` and `verification` skills, now require at least one
+  failure-case (negative) test per endpoint alongside the happy path.
+
+Fixed
+-----
+- `scripts/verify.py` reported `[PASS]` for checks that never ran (e.g.
+  "pytest (not configured)"), which could silently give false confidence.
+  It now reports `[SKIP]` with a `RESULT: INCOMPLETE` verdict and exit code 2.
+- `scripts/verify.py` only ran pytest when a pytest config file existed. It now
+  discovers Python test files (`test_*.py` / `*_test.py`) and runs pytest even
+  without a config, and treats "tests ran but collected none" as a skip, not a pass.
+- `scripts/verify.py` could recurse infinitely (spawning pytest that re-ran its
+  own test suite); a recursion guard (`AFAC_VERIFY_DEPTH`) now prevents this.
+- `tests/test_verify.py` referenced a non-existent `verify.detect()`. `detect()`
+  and `summarize()` are now implemented and covered by unit tests; the repository
+  test suite passes (5 passed).
+
+Changed
+-------
+- The `implementer` and `testing-specialist` agents now default to writing at
+  least one failure-case test per endpoint/route — invalid payloads (422),
+  non-existent resources (404), unauthorized/forbidden (401/403), and duplicate
+  or conflicting inputs (409/422) — unless the user explicitly requests
+  happy-path-only coverage.
+- The `testing` and `verification` skills now require tests to be proven to run
+  (nonzero collected count) and treat any `[SKIP]`/`INCOMPLETE` as "not verified"
+  rather than success.
+- Documentation updated: `README.md`, `examples/good-agent-workflow/README.md`,
+  `.agents/TASK_TEMPLATE.md`, and `CHANGELOG.md`.
+
+Installation
+------------
+- Unix/macOS:
+  curl -fsSL https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.sh | bash
+- Windows (PowerShell):
+  Set-ExecutionPolicy Bypass -Scope Process -Force; iwr -useb https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.ps1 | iex

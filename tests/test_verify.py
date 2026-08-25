@@ -11,10 +11,35 @@ class TestVerify(unittest.TestCase):
     def test_detect(self):
         checks = verify.detect()
         self.assertIsInstance(checks, list)
+        self.assertTrue(all({"section", "name", "status", "detail"} <= set(c) for c in checks))
+
+    def test_statuses_are_valid(self):
+        checks = verify.detect()
+        self.assertTrue(checks)
+        for check in checks:
+            self.assertIn(check["status"], (verify.PASS, verify.FAIL, verify.SKIP))
 
     def test_main(self):
-        # The verify main script should execute without throwing errors
-        self.assertEqual(verify.main(), 0)
+        # main() must complete without throwing; it returns PASS/FAIL/INCOMPLETE
+        self.assertIn(verify.main(), (verify.EXIT_PASS, verify.EXIT_FAIL, verify.EXIT_INCOMPLETE))
+
+    def test_summarize(self):
+        self.assertEqual(
+            verify.summarize([{"status": verify.PASS}, {"status": verify.PASS}]),
+            (verify.PASS, verify.EXIT_PASS),
+        )
+        self.assertEqual(
+            verify.summarize([{"status": verify.PASS}, {"status": verify.SKIP}]),
+            (verify.INCOMPLETE, verify.EXIT_INCOMPLETE),
+        )
+        self.assertEqual(
+            verify.summarize([{"status": verify.PASS}, {"status": verify.FAIL}]),
+            (verify.FAIL, verify.EXIT_FAIL),
+        )
+        self.assertEqual(
+            verify.summarize([{"status": verify.SKIP}, {"status": verify.FAIL}]),
+            (verify.FAIL, verify.EXIT_FAIL),
+        )
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,4 +1,4 @@
-# AFAC v1.0.0 Task Template Contracts
+# AFAC v2.0.0 Task Template Contracts
 
 ## Active Plan
 
@@ -18,6 +18,6 @@
 - Potential breaking change in Z.
 
 **Verification:**
-- `python scripts/verify.py`
-- `pytest`
+- `python scripts/verify.py` — confirm NO `[SKIP]` on test checks; `RESULT: INCOMPLETE` is NOT a pass.
+- `pytest` — include at least one failure-case (negative) test per endpoint (bad input, not found, unauthorized) alongside happy path.
 - `npm run test`

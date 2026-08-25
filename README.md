@@ -2,7 +2,7 @@
 
 > **Transform AI coding from uncontrolled code generation into a disciplined software-engineering workflow.**
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=flat-square)](https://github.com/kondwani0099/antigravity-fullstack-agent-core/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg?style=flat-square)](https://github.com/kondwani0099/antigravity-fullstack-agent-core/releases/tag/v2.0.0)
 [![Platform](https://img.shields.io/badge/platform-Google_Antigravity_IDE-8A2BE2.svg?style=flat-square)](https://antigravity.google)
 [![Architecture](https://img.shields.io/badge/architecture-FastAPI_%2B_Vue.js_(Reference)-009688.svg?style=flat-square)](#technology-stack)
 [![Stack Customization](https://img.shields.io/badge/customization-Stack_Agnostic_OS-orange.svg?style=flat-square)](#-stack-customization--flexibility)
@@ -42,12 +42,12 @@ Run the reproducible installer to bootstrap your current repository. The install
 
 ### Linux / macOS / WSL
 ```bash
-curl -fsSL https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v1.0.0/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.sh | bash
 ```
 
 ### Windows PowerShell
 ```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; iwr -useb https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v1.0.0/install.ps1 | iex
+Set-ExecutionPolicy Bypass -Scope Process -Force; iwr -useb https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.ps1 | iex
 ```
 
 > **Note**: Copy `.agents/antigravity-settings.example.json` manually to `~/.gemini/antigravity-cli/settings.json` to adapt global CLI permissions to your environment.
@@ -240,6 +240,13 @@ python scripts/verify.py
 - **Frontend**: `npm run lint`, `npm run type-check`, `npm run test`, `npm run build`
 - **Security**: `python scripts/security_check.py`
 - **Structure**: `python scripts/project_analyzer.py`
+
+Each check reports one of three statuses:
+- `[PASS]` — the check actually ran and succeeded.
+- `[FAIL]` — the check ran and reported errors.
+- `[SKIP]` — the check did **NOT** run (not configured, tool missing, or no tests found).
+
+A `RESULT: INCOMPLETE` (exit code 2) means some checks were skipped and those were **not actually tested** — it is not a pass. Do not treat a bare `[PASS]`/`[SKIP]` mixture as full verification.
 
 ---
 

@@ -1,4 +1,4 @@
-# AFAC v1.0.0 State Contracts
+# AFAC v2.0.0 State Contracts
 
 ## Active Plan
 

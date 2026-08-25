@@ -4,6 +4,16 @@ All notable changes to the Antigravity Full-Stack Agent Core (AFAC) will be docu
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-08-25
+
+### Fixed
+- **Honest Verification Statuses**: `scripts/verify.py` now reports `[SKIP]` (with a `RESULT: INCOMPLETE` and exit code 2) when a check did not actually run — e.g. no pytest config, no test files found, or a tool missing — instead of a misleading `[PASS]`. It also discovers Python test files and runs pytest even without a pytest config, and distinguishes "tests ran but collected none" from a real pass.
+- **Recursion Guard**: `scripts/verify.py` prevents infinite subprocess recursion when its own test suite exercises `main()`/`detect()`.
+- **Latent Test Bug**: `tests/test_verify.py` referenced a non-existent `verify.detect()`; `detect()` and `summarize()` are now implemented and covered by tests.
+
+### Changed
+- **Failure-Case Testing by Default**: The `implementer` and `testing-specialist` agents, plus the `testing` and `verification` skills, now default to writing at least one failure-case (negative) test per endpoint (bad input, not found, unauthorized, conflicts) and require tests to be proven to run (nonzero collected count) before reporting success.
+
 ## [1.0.0] - 2026-08-18
 
 ### Added

@@ -23,13 +23,15 @@ This document illustrates a disciplined, production-grade AI agent workflow adhe
 - **Output**:
 ```text
 [BACKEND]
-  ✓ pytest (14 passed)
-  ✓ ruff
-  ✓ mypy
+  [PASS] pytest
+         14 passed in 3.12s
+  [PASS] ruff
+  [PASS] mypy
 [SECURITY]
-  ✓ secrets & static analysis
+  [PASS] secrets & static analysis
 RESULT: PASS
 ```
+- **Note**: Had any check been skipped (e.g. `[SKIP] pytest` with no test files), the agent must report `RESULT: INCOMPLETE` as not-verified instead of claiming success.
 
 ### Step 5: REVIEW
 - **Action**: Reviewer sub-agent performs diff comparison (`git diff`) to confirm no scope drift, no secrets, and preserved API contracts.
