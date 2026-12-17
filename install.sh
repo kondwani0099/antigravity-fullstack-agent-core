@@ -76,6 +76,8 @@ copy_managed "$TMP_DIR/source/.agents/agents" .agents/agents
 copy_managed "$TMP_DIR/source/.agents/skills" .agents/skills
 copy_managed "$TMP_DIR/source/scripts/validate.py" scripts/validate.py
 copy_managed "$TMP_DIR/source/scripts/verify.py" scripts/verify.py
+copy_managed "$TMP_DIR/source/scripts/security_check.py" scripts/security_check.py
+copy_managed "$TMP_DIR/source/scripts/pre_push.py" scripts/pre_push.py
 
 printf 'AFAC %s installed into %s\n' "$AFAC_REF" "$TARGET_DIR"
 printf 'Backups, when needed, are stored in %s\n' "$BACKUP_DIR"

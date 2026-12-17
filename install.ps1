@@ -3,6 +3,7 @@
 
 $ErrorActionPreference = "Stop"
 $AfacRef = "v2.0.0"
+if ($env:AFAC_REF) { $AfacRef = $env:AFAC_REF }
 $Repository = "https://github.com/kondwani0099/antigravity-fullstack-agent-core.git"
 $TargetDir = if ($env:AFAC_TARGET_DIR) {
     $env:AFAC_TARGET_DIR
@@ -14,8 +15,31 @@ $TargetDir = if ($env:AFAC_TARGET_DIR) {
 $TmpDir = Join-Path $env:TEMP ([System.Guid]::NewGuid().ToString())
 $BackupDir = Join-Path $TargetDir (".agents-backups/" + (Get-Date).ToUniversalTime().ToString("yyyyMMddTHHmmssZ"))
 
+function Resolve-PythonCommand {
+    $candidates = @()
+    foreach ($name in @("python", "python3", "py")) {
+        $cmds = Get-Command $name -All -ErrorAction SilentlyContinue | Where-Object { $_.CommandType -eq "Application" }
+        foreach ($cmd in $cmds) {
+            if ($cmd.Source -and ($cmd.Source -notlike "*\Microsoft\WindowsApps\*")) {
+                $candidates += $cmd.Source
+            }
+        }
+    }
+    foreach ($candidate in ($candidates | Select-Object -Unique)) {
+        try {
+            & $candidate --version *> $null
+            if ($LASTEXITCODE -eq 0) {
+                return $candidate
+            }
+        } catch {
+            continue
+        }
+    }
+    throw "Working Python executable not found (Microsoft Store App Execution Alias stubs are skipped). Install Python 3 and ensure it is on PATH."
+}
+
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw "Required command not found: git" }
-if (-not (Get-Command python -ErrorAction SilentlyContinue)) { throw "Required command not found: python" }
+$PythonExe = Resolve-PythonCommand
 
 function Copy-ManagedFile($Source, $RelativeDestination) {
     $Destination = Join-Path $TargetDir $RelativeDestination
@@ -37,7 +61,7 @@ try {
     New-Item -ItemType Directory -Force -Path "$TargetDir/.agents/incidents", "$TargetDir/.agents/locks", "$TargetDir/.agents/plans", "$TargetDir/.agents/scratch", "$TargetDir/scripts" | Out-Null
     git clone --depth 1 --branch $AfacRef $Repository $TmpDir | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "git clone failed" }
-    python "$TmpDir/scripts/validate.py"
+    & $PythonExe "$TmpDir/scripts/validate.py"
     if ($LASTEXITCODE -ne 0) { throw "python validation failed" }
 
     Copy-ManagedFile "$TmpDir/AGENTS.md" "AGENTS.md"
@@ -56,6 +80,8 @@ try {
     Copy-ManagedFile "$TmpDir/.agents/skills" ".agents/skills"
     Copy-ManagedFile "$TmpDir/scripts/validate.py" "scripts/validate.py"
     Copy-ManagedFile "$TmpDir/scripts/verify.py" "scripts/verify.py"
+    Copy-ManagedFile "$TmpDir/scripts/security_check.py" "scripts/security_check.py"
+    Copy-ManagedFile "$TmpDir/scripts/pre_push.py" "scripts/pre_push.py"
     Write-Host "AFAC $AfacRef installed into $TargetDir"
     Write-Host "Copy .agents/antigravity-settings.example.json into the global Antigravity CLI settings profile."
 }

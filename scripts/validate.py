@@ -51,6 +51,7 @@ REQUIRED_PATHS = (
     ".agents/skills/database/SKILL.md",
     ".agents/skills/security/SKILL.md",
     ".agents/skills/security-audit/SKILL.md",
+    ".agents/skills/pre-push-gate/SKILL.md",
     ".agents/skills/testing/SKILL.md",
     ".agents/skills/code-quality/SKILL.md",
     ".agents/skills/verification/SKILL.md",
@@ -58,6 +59,7 @@ REQUIRED_PATHS = (
     "scripts/verify.py",
     "scripts/project_analyzer.py",
     "scripts/security_check.py",
+    "scripts/pre_push.py",
     "scripts/generate_report.py",
 )
 
@@ -168,7 +170,7 @@ def main() -> int:
         load_json(".agents/brain/env-required.json")
         load_json(".agents/antigravity-compatibility.json")
         validate_mcp()
-        validate_markdown_metadata(".agents/skills", 11, ("name", "description"), "*/SKILL.md")
+        validate_markdown_metadata(".agents/skills", 12, ("name", "description"), "*/SKILL.md")
         validate_markdown_metadata(".agents/agents", 9, ("name", "description", "mode"))
         validate_instruction_budget()
         validate_settings()

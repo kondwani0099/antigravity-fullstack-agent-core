@@ -160,6 +160,7 @@ antigravity-fullstack-agent-core/
 │   │   ├── database/
 │   │   ├── security/
 │   │   ├── security-audit/
+│   │   ├── pre-push-gate/
 │   │   ├── testing/
 │   │   ├── code-quality/
 │   │   └── verification/
@@ -170,6 +171,7 @@ antigravity-fullstack-agent-core/
 │   ├── verify.py              # Automated verification & self-healing test runner
 │   ├── project_analyzer.py    # Stack & architecture structure inspector
 │   ├── security_check.py      # Secret scanner & static security analyzer
+│   ├── pre_push.py            # Pre-push & pre-CI/CD security + testing gate
 │   └── generate_report.py     # Verification report generator
 │
 ├── backend/                   # Backend architecture boundary (Reference layout)
@@ -215,6 +217,7 @@ Skills provide instant domain expertise to agents:
 - 🗄️ [`database`](file:///.agents/skills/database/SKILL.md): SQLAlchemy 2.0 models, Alembic migrations, index optimization, N+1 query elimination.
 - 🔒 [`security`](file:///.agents/skills/security/SKILL.md): OWASP Top 10 mitigation, secret scanning, CSRF/CORS, input sanitization.
 - 🛡️ [`security-audit`](file:///.agents/skills/security-audit/SKILL.md): Cloudflare's multi-phase security audit skill (diff review, unit review, threat modeling, and six-phase vulnerability auditing; MIT-licensed).
+- 🚦 [`pre-push-gate`](file:///.agents/skills/pre-push-gate/SKILL.md): Mandatory pre-push and pre-CI/CD gate running structural validation, security scans, and test suites (`scripts/pre_push.py`) before pushing.
 - 🧪 [`testing`](file:///.agents/skills/testing/SKILL.md): pytest & Vitest strategies, mock isolation, edge-case analysis.
 - 🧼 [`code-quality`](file:///.agents/skills/code-quality/SKILL.md): Ruff, mypy, ESLint, Prettier configuration and enforcement.
 - ✅ [`verification`](file:///.agents/skills/verification/SKILL.md): Automated verification pipeline execution and self-healing loops.
