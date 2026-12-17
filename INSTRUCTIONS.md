@@ -22,7 +22,23 @@ This file defines project-specific engineering conventions and coding standards 
 
 ---
 
-## 2. Frontend Engineering Conventions (Vue 3 + TypeScript)
+## 2. Backend Engineering Conventions (Go / Golang)
+
+### Architecture & Layering
+- **Entrypoints (`cmd/<app>/main.go`)**: Wire configuration, dependencies, HTTP server, and graceful shutdown (`signal.NotifyContext`).
+- **Handlers (`internal/handler/`)**: Handle HTTP routing (`net/http`, Gin, or Chi), bounded JSON decoding (`http.MaxBytesReader`), request validation, and response serialization. Delegate business logic to services.
+- **Services (`internal/service/`)**: Stateless domain and business logic accepting `ctx context.Context` as the first parameter.
+- **Repositories (`internal/repository/`)**: Encapsulate persistence using parameterized SQL queries (`database/sql`, `pgx`, or `sqlc`). Never construct SQL with string formatting.
+- **Models & Config (`internal/model/`, `internal/config/`)**: Explicit domain structs and environment-injected configuration (no hardcoded secrets).
+
+### Coding, Testing & Security Rules
+- **Explicit Error Handling**: Always check errors; wrap with `fmt.Errorf("...: %w", err)` and match with `errors.Is` / `errors.As`. Never panic in handlers.
+- **Concurrency Safety**: Tie background goroutines to `ctx.Done()`, protect shared state, and verify with `go test -race ./...`.
+- **Static Analysis & Security**: Run `gofmt`, `go vet ./...`, `golangci-lint run`, `gosec`, and `govulncheck ./...`.
+
+---
+
+## 3. Frontend Engineering Conventions (Vue 3 + TypeScript)
 
 ### Component & State Architecture
 - **Composition API**: Use Vue 3 `<script setup lang="ts">` for all components.
@@ -37,17 +53,17 @@ This file defines project-specific engineering conventions and coding standards 
 
 ---
 
-## 3. Stack Customization & Adaptation
+## 4. Stack Customization & Adaptation
 
 AFAC conventions can be adapted for any stack:
 
-| Concept | FastAPI + Vue (Reference) | Next.js + React | Node / Express + React | Django + React |
-| :--- | :--- | :--- | :--- | :--- |
-| **API Layer** | FastAPI Routers | Next.js App Router API Routes | Express Controllers | Django REST Framework Views |
-| **Validation** | Pydantic v2 | Zod / TypeBox | Joi / Zod | DRF Serializers |
-| **State** | Pinia | Zustand / Redux Toolkit | Redux / Zustand | Context API / Redux |
-| **Database** | SQLAlchemy + Alembic | Prisma / Drizzle | TypeORM / Prisma | Django ORM + Migrations |
-| **Testing** | pytest + Vitest | Jest / Vitest + Playwright | Jest + Supertest | pytest-django + Cypress |
+| Concept | FastAPI + Vue (Reference) | Go (net/http / Gin / Chi) | Next.js + React | Node / Express + React | Django + React |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **API Layer** | FastAPI Routers | `internal/handler/` (`net/http`, Gin, Chi) | Next.js App Router API Routes | Express Controllers | Django REST Framework Views |
+| **Validation** | Pydantic v2 | Struct tags (`validator`) + bounded JSON decode | Zod / TypeBox | Joi / Zod | DRF Serializers |
+| **State** | Pinia | Stateless services + Redis/DB | Zustand / Redux Toolkit | Redux / Zustand | Context API / Redux |
+| **Database** | SQLAlchemy + Alembic | `pgx` / `sqlc` + `golang-migrate` | Prisma / Drizzle | TypeORM / Prisma | Django ORM + Migrations |
+| **Testing** | pytest + Vitest | `go test -race ./...` + `httptest` | Jest / Vitest + Playwright | Jest + Supertest | pytest-django + Cypress |
 
 To adapt AFAC to your stack, simply update this document to reflect your framework's layer naming and conventions.
 

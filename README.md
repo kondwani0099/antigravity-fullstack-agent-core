@@ -111,12 +111,12 @@ The agent must produce evidence for important changes.
 ## 2. Default Reference Stack
 
 ### Backend
-* **Language**: Python 3.12+
-* **Framework**: FastAPI
-* **Validation**: Pydantic v2
-* **ORM & Database**: SQLAlchemy 2.0 + PostgreSQL
-* **Migrations**: Alembic
-* **Testing & Quality**: `pytest`, `Ruff`, `mypy`
+* **Languages**: Python 3.12+ (FastAPI) & Go 1.22+ (`net/http`, Gin, Chi)
+* **Framework**: FastAPI / Go stdlib (`net/http`), Gin, or Chi
+* **Validation**: Pydantic v2 / Go struct validation
+* **ORM & Database**: SQLAlchemy 2.0 + PostgreSQL / `pgx` + `sqlc`
+* **Migrations**: Alembic / `golang-migrate`
+* **Testing & Quality**: `pytest`, `Ruff`, `mypy` | `go test -race`, `go vet`, `golangci-lint`, `gosec`, `govulncheck`
 
 ### Frontend
 * **Framework**: Vue 3 (Composition API `<script setup>`)
@@ -155,9 +155,11 @@ antigravity-fullstack-agent-core/
 │   ├── skills/                # Reusable Skill Directives
 │   │   ├── architecture/
 │   │   ├── fastapi/
+│   │   ├── golang/
 │   │   ├── vue/
 │   │   ├── database/
 │   │   ├── security/
+│   │   ├── security-audit/
 │   │   ├── testing/
 │   │   ├── code-quality/
 │   │   └── verification/
@@ -208,9 +210,11 @@ Skills provide instant domain expertise to agents:
 
 - 🏛️ [`architecture`](file:///.agents/skills/architecture/SKILL.md): System boundaries, layer isolation, Big-O complexity, ADR generation.
 - ⚡ [`fastapi`](file:///.agents/skills/fastapi/SKILL.md): Router design, dependency injection, Pydantic v2 schemas, async endpoints.
+- 🐹 [`golang`](file:///.agents/skills/golang/SKILL.md): Idiomatic Go backend services (`cmd/`/`internal/`), HTTP handlers, context propagation, error wrapping, parameterized SQL, concurrency safety, and Go testing/security.
 - 💚 [`vue`](file:///.agents/skills/vue/SKILL.md): Vue 3 `<script setup>`, Pinia stores, composables, Vue Router navigation guards.
 - 🗄️ [`database`](file:///.agents/skills/database/SKILL.md): SQLAlchemy 2.0 models, Alembic migrations, index optimization, N+1 query elimination.
 - 🔒 [`security`](file:///.agents/skills/security/SKILL.md): OWASP Top 10 mitigation, secret scanning, CSRF/CORS, input sanitization.
+- 🛡️ [`security-audit`](file:///.agents/skills/security-audit/SKILL.md): Cloudflare's multi-phase security audit skill (diff review, unit review, threat modeling, and six-phase vulnerability auditing; MIT-licensed).
 - 🧪 [`testing`](file:///.agents/skills/testing/SKILL.md): pytest & Vitest strategies, mock isolation, edge-case analysis.
 - 🧼 [`code-quality`](file:///.agents/skills/code-quality/SKILL.md): Ruff, mypy, ESLint, Prettier configuration and enforcement.
 - ✅ [`verification`](file:///.agents/skills/verification/SKILL.md): Automated verification pipeline execution and self-healing loops.
@@ -236,7 +240,8 @@ python scripts/verify.py
 ```
 
 `scripts/verify.py` automatically detects your project stack and runs applicable checks:
-- **Backend**: `pytest`, `ruff check .`, `mypy .`
+- **Backend (Python)**: `pytest`, `ruff check .`, `mypy .`
+- **Backend (Go)**: `go vet ./...`, `go test ./...`, `golangci-lint run`
 - **Frontend**: `npm run lint`, `npm run type-check`, `npm run test`, `npm run build`
 - **Security**: `python scripts/security_check.py`
 - **Structure**: `python scripts/project_analyzer.py`

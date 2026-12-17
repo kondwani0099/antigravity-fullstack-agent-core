@@ -166,6 +166,40 @@ def check_backend() -> list[tuple[str, str, str]]:
     return results
 
 
+def check_go() -> list[tuple[str, str, str]]:
+    results = []
+    backend_dir = ROOT / "backend"
+    go_mod = backend_dir / "go.mod" if (backend_dir / "go.mod").is_file() else ROOT / "go.mod"
+
+    if not go_mod.is_file():
+        results.append(("go.mod", SKIP, "No go.mod found. No Go checks ran."))
+        return results
+
+    cwd = go_mod.parent
+    go_bin = tool_cmd("go")
+    if go_bin is None:
+        results.append(("go vet", SKIP, "go is not installed. Check did not run."))
+        results.append(("go test", SKIP, "go is not installed. Check did not run."))
+    else:
+        ok, out = run_command([*go_bin, "vet", "./..."], cwd=cwd)
+        results.append(("go vet", PASS if ok else FAIL, out))
+
+        ok, out = run_command([*go_bin, "test", "./..."], cwd=cwd)
+        if ok and "[no test files]" in out and "\nok " not in f"\n{out}":
+            results.append(("go test", SKIP, "go test ran but found no Go test files. Nothing was tested."))
+        else:
+            results.append(("go test", PASS if ok else FAIL, out))
+
+    lint_bin = tool_cmd("golangci-lint")
+    if lint_bin is None:
+        results.append(("golangci-lint", SKIP, "golangci-lint is not installed. Check did not run."))
+    else:
+        ok, out = run_command([*lint_bin, "run"], cwd=cwd)
+        results.append(("golangci-lint", PASS if ok else FAIL, out))
+
+    return results
+
+
 def check_frontend() -> list[tuple[str, str, str]]:
     results = []
     frontend_dir = ROOT / "frontend"
@@ -205,6 +239,8 @@ def detect() -> list[dict]:
     checks: list[dict] = []
     for name, status, detail in check_backend():
         checks.append({"section": "BACKEND", "name": name, "status": status, "detail": detail})
+    for name, status, detail in check_go():
+        checks.append({"section": "GO", "name": name, "status": status, "detail": detail})
     for name, status, detail in check_frontend():
         checks.append({"section": "FRONTEND", "name": name, "status": status, "detail": detail})
     status, detail = check_security()

@@ -23,6 +23,14 @@ class TestVerify(unittest.TestCase):
         # main() must complete without throwing; it returns PASS/FAIL/INCOMPLETE
         self.assertIn(verify.main(), (verify.EXIT_PASS, verify.EXIT_FAIL, verify.EXIT_INCOMPLETE))
 
+    def test_check_go_without_go_mod(self):
+        results = verify.check_go()
+        self.assertTrue(results)
+        for name, status, detail in results:
+            self.assertIsInstance(name, str)
+            self.assertIn(status, (verify.PASS, verify.FAIL, verify.SKIP))
+            self.assertIsInstance(detail, str)
+
     def test_summarize(self):
         self.assertEqual(
             verify.summarize([{"status": verify.PASS}, {"status": verify.PASS}]),

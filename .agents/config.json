@@ -20,7 +20,7 @@
     },
     "sast_tools": ["semgrep", "eslint-plugin-security", "bandit", "gosec", "spotbugs"],
     "secret_scanning": ["gitleaks", "trufflehog"],
-    "dependency_scanning": ["npm-audit", "pip-audit", "cargo-audit", "dependency-check"],
+    "dependency_scanning": ["npm-audit", "pip-audit", "govulncheck", "cargo-audit", "dependency-check"],
     "vulnerability_threshold_cvss": 7.0,
     "scanner_applicability": {
       "repository": ["gitleaks", "semgrep"],

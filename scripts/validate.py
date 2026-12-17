@@ -46,9 +46,11 @@ REQUIRED_PATHS = (
     ".agents/agents/browser-tester.md",
     ".agents/skills/architecture/SKILL.md",
     ".agents/skills/fastapi/SKILL.md",
+    ".agents/skills/golang/SKILL.md",
     ".agents/skills/vue/SKILL.md",
     ".agents/skills/database/SKILL.md",
     ".agents/skills/security/SKILL.md",
+    ".agents/skills/security-audit/SKILL.md",
     ".agents/skills/testing/SKILL.md",
     ".agents/skills/code-quality/SKILL.md",
     ".agents/skills/verification/SKILL.md",
@@ -166,7 +168,7 @@ def main() -> int:
         load_json(".agents/brain/env-required.json")
         load_json(".agents/antigravity-compatibility.json")
         validate_mcp()
-        validate_markdown_metadata(".agents/skills", 9, ("name", "description"), "*/SKILL.md")
+        validate_markdown_metadata(".agents/skills", 11, ("name", "description"), "*/SKILL.md")
         validate_markdown_metadata(".agents/agents", 9, ("name", "description", "mode"))
         validate_instruction_budget()
         validate_settings()

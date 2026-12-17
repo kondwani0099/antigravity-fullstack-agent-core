@@ -26,7 +26,7 @@ SECRET_PATTERNS = [
 ]
 
 EXCLUDE_DIRS = {".git", ".venv", "venv", "node_modules", ".pytest_cache", "brain", "scratch", "docs"}
-ALLOWED_EXTENSIONS = {".py", ".js", ".ts", ".vue", ".sh", ".ps1", ".json", ".yml", ".yaml"}
+ALLOWED_EXTENSIONS = {".py", ".go", ".js", ".ts", ".vue", ".sh", ".ps1", ".json", ".yml", ".yaml"}
 
 
 def scan_security() -> list[str]:
