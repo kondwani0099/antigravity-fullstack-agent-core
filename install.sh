@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Antigravity Full-Stack Agent Core (AFAC) reproducible installer.
-# Usage: curl -fsSL https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.1.0/install.sh | bash
 
 set -Eeuo pipefail
 umask 077
 
-readonly AFAC_REF="v2.0.0"
+readonly AFAC_REF="v2.1.0"
 readonly REPOSITORY="https://github.com/kondwani0099/antigravity-fullstack-agent-core.git"
 readonly TARGET_DIR="${AFAC_TARGET_DIR:-${AAC_TARGET_DIR:-$PWD}}"
 readonly TMP_DIR="$(mktemp -d)"

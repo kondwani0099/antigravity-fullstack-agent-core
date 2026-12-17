@@ -4,6 +4,16 @@ All notable changes to the Antigravity Full-Stack Agent Core (AFAC) will be docu
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-17
+
+### Added
+- **Go (Golang) Support**: Added `.agents/skills/golang/SKILL.md`, Go conventions in `INSTRUCTIONS.md`, Go detection and checks (`go vet`, `go test`, `golangci-lint`) in `scripts/verify.py`, `.go` scanning in `scripts/security_check.py`, `govulncheck` in `.agents/config.json`, and updated `code-quality`, `testing`, `verification`, and `backend-specialist`.
+- **Cloudflare `security-audit` Skill**: Vendored MIT-licensed `security-audit` skill from `cloudflare/security-audit-skill` into `.agents/skills/security-audit/` and linked it to `security-auditor`.
+- **Pre-Push / Pre-CI/CD Gate**: Added `.agents/skills/pre-push-gate/SKILL.md`, `scripts/pre_push.py`, and `tests/test_pre_push.py` to enforce validation, security scanning, and testing before pushing code.
+
+### Fixed
+- **Windows Installer (`install.ps1`)**: Resolved working Python executables by skipping Microsoft Store `WindowsApps` stub aliases, added `$env:AFAC_REF` override, and updated `install.ps1` / `install.sh` to copy `scripts/security_check.py` and `scripts/pre_push.py`.
+
 ## [2.0.0] - 2026-08-25
 
 ### Fixed

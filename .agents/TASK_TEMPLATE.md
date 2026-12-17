@@ -1,4 +1,4 @@
-# AFAC v2.0.0 Task Template Contracts
+# AFAC v2.1.0 Task Template Contracts
 
 ## Active Plan
 

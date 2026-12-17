@@ -1,8 +1,8 @@
 # Antigravity Full-Stack Agent Core (AFAC) reproducible Windows installer.
-# Usage: iwr -useb https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.0.0/install.ps1 | iex
+# Usage: iwr -useb https://raw.githubusercontent.com/kondwani0099/antigravity-fullstack-agent-core/v2.1.0/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
-$AfacRef = "v2.0.0"
+$AfacRef = "v2.1.0"
 if ($env:AFAC_REF) { $AfacRef = $env:AFAC_REF }
 $Repository = "https://github.com/kondwani0099/antigravity-fullstack-agent-core.git"
 $TargetDir = if ($env:AFAC_TARGET_DIR) {
